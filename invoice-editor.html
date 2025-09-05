@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Editor Pro - Free Invoice Generator</title>
+    <link rel="stylesheet" href="invoice-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="invoice-script.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Invoice Editor Pro</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="loadBtn">
+                    <i class="fas fa-folder-open"></i> Load
+                </button>
+                <button class="btn btn-secondary" id="saveBtn">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn btn-primary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export PDF
+                </button>
+                <button class="btn btn-coffee" onclick="window.open('https://buymeacoffee.com/richynoble', '_blank')">
+                    <i class="fas fa-coffee"></i> Buy Me a Coffee
+                </button>
+                <button class="btn btn-website" onclick="window.open('https://deaf-tech.com/software.html', '_blank')">
+                    <i class="fas fa-globe"></i> Website
+                </button>
+                <button class="btn btn-info" id="aboutBtn">
+                    <i class="fas fa-info-circle"></i> About
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Panel - Editor -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h3><i class="fas fa-edit"></i> Invoice Editor</h3>
+            </div>
+
+            <!-- Template Selection -->
+            <div class="section">
+                <h4>Template</h4>
+                <select id="templateSelect" class="form-control">
+                    <option value="fancy">Fancy</option>
+                    <option value="classic">Classic</option>
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="black">Black</option>
+                    <option value="orange">Orange</option>
+                    <option value="green">Green</option>
+                    <option value="purple">Purple</option>
+                    <option value="modern">Modern</option>
+                    <option value="minimal">Minimal</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="creative">Creative</option>
+                    <option value="elegant">Elegant</option>
+                    <option value="neon">Neon</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="forest">Forest</option>
+                    <option value="gold">Gold</option>
+                    <option value="silver">Silver</option>
+                    <option value="rose">Rose Gold</option>
+                    <option value="midnight">Midnight</option>
+                    <option value="arctic">Arctic</option>
+                    <option value="vintage">Vintage</option>
+                    <option value="tech">Tech</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="pastel">Pastel</option>
+                    <option value="gradient">Gradient</option>
+                    <option value="marble">Marble</option>
+                    <option value="wood">Wood</option>
+                    <option value="steel">Steel</option>
+                    <option value="fire">Fire</option>
+                    <option value="ice">Ice</option>
+                    <option value="rainbow">Rainbow</option>
+                    <option value="cyber">Cyber</option>
+                    <option value="galaxy">Galaxy</option>
+                    <option value="aurora">Aurora</option>
+                    <option value="desert">Desert</option>
+                    <option value="tropical">Tropical</option>
+                    <option value="autumn">Autumn</option>
+                    <option value="winter">Winter</option>
+                    <option value="spring">Spring</option>
+                    <option value="summer">Summer</option>
+                    <option value="matrix">Matrix</option>
+                    <option value="royal">Royal</option>
+                    <option value="emerald">Emerald</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="sapphire">Sapphire</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="bronze">Bronze</option>
+                    <option value="platinum">Platinum</option>
+                    <option value="copper">Copper</option>
+                    <option value="chrome">Chrome</option>
+                    <option value="neon-pink">Neon Pink</option>
+                    <option value="neon-blue">Neon Blue</option>
+                    <option value="neon-green">Neon Green</option>
+                    <option value="electric">Electric</option>
+                    <option value="plasma">Plasma</option>
+                    <option value="cosmic">Cosmic</option>
+                    <option value="nebula">Nebula</option>
+                    <option value="volcano">Volcano</option>
+                    <option value="glacier">Glacier</option>
+                    <option value="jungle">Jungle</option>
+                    <option value="savanna">Savanna</option>
+                    <option value="tundra">Tundra</option>
+                    <option value="coral">Coral</option>
+                    <option value="pearl">Pearl</option>
+                    <option value="jade">Jade</option>
+                    <option value="amber">Amber</option>
+                    <option value="obsidian">Obsidian</option>
+                    <option value="crystal">Crystal</option>
+                    <option value="prism">Prism</option>
+                    <option value="hologram">Hologram</option>
+                    <option value="retro">Retro</option>
+                    <option value="synthwave">Synthwave</option>
+                    <option value="vaporwave">Vaporwave</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="steampunk">Steampunk</option>
+                    <option value="gothic">Gothic</option>
+                    <option value="baroque">Baroque</option>
+                    <option value="art-deco">Art Deco</option>
+                    <option value="minimalist">Minimalist</option>
+                    <option value="maximalist">Maximalist</option>
+                    <option value="zen">Zen</option>
+                    <option value="industrial">Industrial</option>
+                </select>
+            </div>
+
+            <!-- Typography Settings -->
+            <div class="section">
+                <h4>Typography</h4>
+                <div class="typography-group">
+                    <label>Business Name Font:</label>
+                    <select id="businessNameFont" class="form-control">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Impact">Impact</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Palatino">Palatino</option>
+                        <option value="Garamond">Garamond</option>
+                        <option value="Bookman">Bookman</option>
+                        <option value="Avant Garde">Avant Garde</option>
+                        <option value="Optima">Optima</option>
+                        <option value="Futura">Futura</option>
+                    </select>
+                </div>
+                <div class="typography-group">
+                    <label>Business Name Color:</label>
+                    <input type="color" id="businessNameColor" class="form-control" value="#ffffff">
+                </div>
+                <div class="typography-group">
+                    <label>Business Name Shadow:</label>
+                    <select id="businessNameShadow" class="form-control">
+                        <option value="none">None</option>
+                        <option value="light">Light</option>
+                        <option value="medium">Medium</option>
+                        <option value="heavy">Heavy</option>
+                        <option value="glow">Glow</option>
+                        <option value="neon">Neon</option>
+                        <option value="emboss">Emboss</option>
+                        <option value="outline">Outline</option>
+                    </select>
+                </div>
+                <div class="typography-group">
+                    <label>Invoice Title Font:</label>
+                    <select id="invoiceTitleFont" class="form-control">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Impact">Impact</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Palatino">Palatino</option>
+                        <option value="Garamond">Garamond</option>
+                        <option value="Bookman">Bookman</option>
+                        <option value="Avant Garde">Avant Garde</option>
+                        <option value="Optima">Optima</option>
+                        <option value="Futura">Futura</option>
+                    </select>
+                </div>
+                <div class="typography-group">
+                    <label>Invoice Title Color:</label>
+                    <input type="color" id="invoiceTitleColor" class="form-control" value="#ffffff">
+                </div>
+                <div class="typography-group">
+                    <label>Invoice Title Shadow:</label>
+                    <select id="invoiceTitleShadow" class="form-control">
+                        <option value="none">None</option>
+                        <option value="light">Light</option>
+                        <option value="medium">Medium</option>
+                        <option value="heavy">Heavy</option>
+                        <option value="glow">Glow</option>
+                        <option value="neon">Neon</option>
+                        <option value="emboss">Emboss</option>
+                        <option value="outline">Outline</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Logo Upload -->
+            <div class="section">
+                <h4>Logo</h4>
+                <input type="file" id="logoInput" accept="image/*" class="form-control">
+                <div class="logo-controls">
+                    <div class="logo-control-group">
+                        <label>Horizontal Position:</label>
+                        <input type="range" id="logoX" class="form-control" min="-50" max="150" value="50">
+                        <span id="logoXValue">50%</span>
+                    </div>
+                    <div class="logo-control-group">
+                        <label>Vertical Position:</label>
+                        <input type="range" id="logoY" class="form-control" min="-50" max="150" value="10">
+                        <span id="logoYValue">10%</span>
+                    </div>
+                    <div class="logo-control-group">
+                        <label>Size Scale:</label>
+                        <input type="range" id="logoScale" class="form-control" min="10" max="500" value="100">
+                        <span id="logoScaleValue">100%</span>
+                    </div>
+                    <div class="logo-control-group">
+                        <label>Transparency:</label>
+                        <input type="range" id="logoOpacity" class="form-control" min="0" max="100" value="100">
+                        <span id="logoOpacityValue">100%</span>
+                    </div>
+                    <div class="logo-control-group">
+                        <label>Layer:</label>
+                        <select id="logoLayer" class="form-control">
+                            <option value="background">Back</option>
+                            <option value="foreground" selected>Front</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Information -->
+            <div class="section">
+                <h4>Business Information</h4>
+                <input type="text" id="businessName" placeholder="Business Name" class="form-control">
+                <input type="text" id="yourName" placeholder="Your Name" class="form-control">
+                <textarea id="businessAddress" placeholder="Business Address" class="form-control"></textarea>
+                <input type="tel" id="businessPhone" placeholder="Phone Number" class="form-control">
+                <input type="email" id="businessEmail" placeholder="Email Address" class="form-control">
+            </div>
+
+            <!-- Bill To Information -->
+            <div class="section">
+                <h4>Bill To</h4>
+                <input type="text" id="clientName" placeholder="Client Name" class="form-control">
+                <textarea id="clientAddress" placeholder="Client Address" class="form-control"></textarea>
+                <div class="contact-list">
+                    <div class="contact-group">
+                        <label>Phone Numbers:</label>
+                        <div id="phoneList" class="contact-items"></div>
+                        <button type="button" class="btn-add" onclick="addPhone()">
+                            <i class="fas fa-plus"></i> Add Phone
+                        </button>
+                    </div>
+                    <div class="contact-group">
+                        <label>Email Addresses:</label>
+                        <div id="emailList" class="contact-items"></div>
+                        <button type="button" class="btn-add" onclick="addEmail()">
+                            <i class="fas fa-plus"></i> Add Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Items -->
+            <div class="section">
+                <h4>Service Items</h4>
+                <div id="serviceList" class="service-items"></div>
+                <button type="button" class="btn-add" onclick="addService()">
+                    <i class="fas fa-plus"></i> Add Service
+                </button>
+            </div>
+
+            <!-- Invoice Details -->
+            <div class="section">
+                <h4>Invoice Details</h4>
+                <input type="text" id="invoiceMonth" placeholder="Month of Invoice" class="form-control">
+                <input type="date" id="invoiceDue" class="form-control">
+            </div>
+
+            <!-- Footer Text -->
+            <div class="section">
+                <h4>Footer Text</h4>
+                <div class="footer-group">
+                    <label>Payment Terms Title:</label>
+                    <input type="text" id="paymentTermsTitle" placeholder="Payment Terms" class="form-control" value="Payment Terms">
+                </div>
+                <div class="footer-group">
+                    <label>Payment Terms Text:</label>
+                    <textarea id="paymentTermsText" placeholder="Payment terms description" class="form-control">Payment is due within 30 days of invoice date. Late payments may incur additional fees.</textarea>
+                </div>
+                <div class="footer-group">
+                    <label>Thank You Message:</label>
+                    <input type="text" id="thankYouMessage" placeholder="Thank you message" class="form-control" value="Thank you for your business!">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Preview -->
+        <div class="right-panel">
+            <div class="panel-header">
+                <h3><i class="fas fa-eye"></i> Live Preview</h3>
+            </div>
+            <div class="preview-container">
+                <div id="invoicePreview" class="invoice-preview fancy">
+                    <div class="invoice-header">
+                        <div class="business-info">
+                            <h1 id="previewBusinessName">Your Business Name</h1>
+                            <h2 id="previewYourName">Your Name</h2>
+                            <div id="previewBusinessAddress">123 Business Street<br>City, State 12345</div>
+                            <p id="previewBusinessPhone">📞 (555) 123-4567</p>
+                            <p id="previewBusinessEmail">✉️ business@email.com</p>
+                        </div>
+                        <div class="logo-container" id="logoContainer" style="display: none;">
+                            <img id="logoPreview" src="" alt="Logo">
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-title">
+                        <h1 id="invoiceTitleText">INVOICE</h1>
+                        <div class="invoice-number">#INV-001</div>
+                    </div>
+                    
+                    <div class="invoice-details">
+                        <div class="bill-to">
+                            <h3>Bill To</h3>
+                            <div id="previewClientName">Client Name</div>
+                            <div id="previewClientAddress">Client Address</div>
+                            <div class="contact-list">
+                                <div id="previewPhoneList"></div>
+                                <div id="previewEmailList"></div>
+                            </div>
+                        </div>
+                        <div class="invoice-info">
+                            <h3>Invoice Details</h3>
+                            <p><strong>Invoice Month:</strong> <span id="previewInvoiceMonth">Current Month</span></p>
+                            <p><strong>Due Date:</strong> <span id="previewInvoiceDue">Select Date</span></p>
+                            <p><strong>Invoice Date:</strong> <span id="currentDate"></span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="services-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th id="quantityHeader">Quantity</th>
+                                    <th>Rate</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesTableBody">
+                                <tr>
+                                    <td>Sample Service</td>
+                                    <td>1</td>
+                                    <td>$100.00</td>
+                                    <td>$100.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="invoice-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotalAmount">$100.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (0%):</span>
+                            <span id="taxAmount">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="totalAmount">$100.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-footer">
+                        <div class="payment-terms">
+                            <h4 id="previewPaymentTermsTitle">Payment Terms</h4>
+                            <p id="previewPaymentTermsText">Payment is due within 30 days of invoice date. Late payments may incur additional fees.</p>
+                        </div>
+                        <div class="thank-you">
+                            <h3 id="previewThankYouMessage">Thank you for your business!</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="watermark">
+                        <a href="https://deaf-tech.com/software.html" target="_blank">Created with Invoice Editor Pro Free</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> About Invoice Editor Pro</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="about-info">
+                    <div class="version-badge">v1.0</div>
+                    <p><strong>Free Invoice Generator</strong></p>
+                    <p>Create professional invoices with real-time preview and multiple templates.</p>
+                    <p class="coded-by">Coded by <strong>Richy Noble</strong></p>
+                    <p><a href="https://deaf-tech.com/software.html" target="_blank">Visit Deaf-Tech Software</a></p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-palette"></i>
+                            <span>85+ Beautiful Templates</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-eye"></i>
+                            <span>Real-time Preview</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-download"></i>
+                            <span>PDF Export</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-save"></i>
+                            <span>Save & Load</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
